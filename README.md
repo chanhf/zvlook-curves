@@ -1,6 +1,7 @@
 # 内置优化V5 · 滤镜包（SD 卡直读 `.bin`）
 
-单纯测试，滤镜来源为郑星星从 `内置优化V5.bin` 拆出的 **18 条滤镜**，每条一个机内模组可直接读取的 `ZVLOOK01` `.bin` 包。
+单纯测试app传lut用，滤镜来源为郑星星：https://github.com/harrisonzhenghanyu-web/a7c-look-picker
+从 `内置优化V5.bin` 拆出的 **18 条滤镜**，每条一个机内模组可直接读取的 `ZVLOOK01` `.bin` 包。
 
 ## 下载菜单
 
