@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZVLOOK01 曲线菜单 · 内置优化V5</title>
+<style>
+  :root { --bg:#0f1216; --panel:#171c23; --line:#2a323d; --txt:#e6edf3; --dim:#8b98a8; --acc:#4cc2ff; --acc2:#7cf29a; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--txt);
+         font:15px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; color:var(--dim); }
+  .top { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 24px; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:9px;
+          border:1px solid var(--line); background:#1b222b; color:var(--txt); text-decoration:none; font-size:13px; }
+  .btn:hover { border-color:var(--acc); color:var(--acc); }
+  .btn.primary { background:var(--acc); border-color:var(--acc); color:#06202e; font-weight:600; }
+  .btn.primary:hover { filter:brightness(1.1); color:#06202e; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .card-head { display:flex; align-items:center; gap:12px; }
+  .no { font:700 15px/1 ui-monospace,Consolas,monospace; color:#06202e; background:var(--acc); border-radius:8px; padding:8px 9px; }
+  .card h2 { margin:0; font-size:17px; }
+  .card code { color:var(--dim); font-size:12px; }
+  .plot { background:#0b0e12; border:1px solid var(--line); border-radius:10px; display:flex; justify-content:center; padding:4px 0; }
+  .plot svg { display:block; }
+  .plot .frame { fill:none; stroke:#39434f; stroke-width:1; }
+  .plot .g { stroke:#232b35; stroke-width:1; }
+  .plot .diag { stroke:#3c4652; stroke-width:1; stroke-dasharray:3 3; }
+  .plot .curve { fill:none; stroke:var(--acc2); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round; }
+  .plot .ax { fill:#77838f; font:10px ui-monospace,Consolas,monospace; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .tag { font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--dim); }
+  .tag.on { border-color:#2e6b4a; color:var(--acc2); }
+  .meta { margin:0; color:var(--dim); font-size:11.5px; word-break:break-all; font-family:ui-monospace,Consolas,monospace; }
+  .dl { display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+  footer { margin-top:26px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px; }
+  footer code { color:#b7c3cf; word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ZVLOOK01 曲线菜单 · 内置优化V5.bin</h1>
+    <p>18 条滤镜曲线（96 点 10-bit 色调曲线 gamma96 + 3×3 矩阵 + 8 系数 + 可选 405 点 3D 网格）。点按钮直接下载文件。</p>
+  </header>
+  <div class="top">
+    <a class="btn primary" href="curves/all_curves.csv" download>⬇ 全部曲线合表 CSV</a>
+    <a class="btn" href="curves/all_looks.json" download>⬇ 全部完整配方 JSON</a>
+    <a class="btn" href="README.md">README</a>
+  </div>
+  <div class="grid">
+    <article class="card" id="zv1m2-fl">
+      <div class="card-head">
+        <span class="no">01</span>
+        <div>
+          <h2>FL</h2>
+          <code>zv1m2-fl</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="zv1m2-fl 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,143.7 28.5,143.1 28.8,142.0 29.0,140.9 29.3,139.6 29.5,138.3 29.8,137.0 30.0,135.5 30.3,133.9 30.6,132.0 30.8,130.3 31.1,128.5 31.3,126.9 31.6,124.7 31.8,123.1 32.1,121.0 32.4,119.3 32.6,117.3 32.9,115.3 33.1,113.3 33.4,111.3 33.6,109.2 33.9,107.2 34.1,105.1 34.4,103.1 34.7,101.1 34.9,99.2 35.2,97.1 35.4,95.1 35.7,92.8 35.9,90.8 36.2,89.0 36.7,85.6 37.2,82.3 37.7,79.4 38.2,76.5 38.7,74.2 39.3,71.7 39.8,69.6 40.3,67.2 40.8,65.3 41.3,63.2 41.8,61.3 42.3,59.2 42.8,57.2 43.4,55.3 43.9,53.6 44.4,52.0 45.4,48.6 46.4,45.5 47.4,43.2 48.5,41.0 49.5,39.1 50.5,37.5 51.5,36.1 52.6,35.1 53.6,33.9 54.6,33.0 55.6,32.2 56.7,31.7 57.7,30.9 58.7,30.2 59.7,29.7 60.8,29.4 62.8,27.4 64.8,25.8 66.9,24.6 68.9,23.6 71.0,22.9 73.0,21.8 75.1,21.0 77.1,20.5 79.2,19.4 81.2,18.5 83.3,17.8 85.3,16.9 87.4,16.1 89.4,15.6 91.5,14.5 93.5,13.7 101.7,13.7 109.9,13.7 118.1,13.7 126.3,13.7 134.5,13.7 142.6,13.7 150.8,13.7 159.0,13.7 175.4,13.7 191.8,13.7 208.1,13.7 224.5,13.7 240.9,13.7 257.3,13.7 273.7,13.7 290.0,13.7" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag">无网格</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1097, 44, -122, -6, 1119, -145, 81, -81, 1029]<br>coef: [-18, -34, -19, -87, 80, 93, 129, 65]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/01-zv1m2-fl.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/01-zv1m2-fl.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="sony-fl2w">
+      <div class="card-head">
+        <span class="no">02</span>
+        <div>
+          <h2>FL2</h2>
+          <code>sony-fl2w</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="sony-fl2w 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,145.3 28.5,144.3 28.8,143.1 29.0,141.9 29.3,140.4 29.5,139.0 29.8,137.4 30.0,135.6 30.3,134.0 30.6,132.4 30.8,130.8 31.1,129.0 31.3,127.1 31.6,125.4 31.8,123.5 32.1,121.5 32.4,119.7 32.6,117.8 32.9,116.0 33.1,114.1 33.4,112.1 33.6,110.1 33.9,108.2 34.1,106.3 34.4,104.3 34.7,102.4 34.9,100.5 35.2,98.9 35.4,97.2 35.7,95.5 35.9,93.8 36.2,92.0 36.7,89.5 37.2,87.1 37.7,84.6 38.2,81.9 38.7,79.4 39.3,77.5 39.8,75.8 40.3,73.9 40.8,72.2 41.3,70.2 41.8,68.4 42.3,67.2 42.8,66.0 43.4,64.8 43.9,63.4 44.4,62.2 45.4,59.9 46.4,58.3 47.4,56.8 48.5,55.2 49.5,53.6 50.5,52.0 51.5,50.5 52.6,49.0 53.6,48.0 54.6,47.0 55.6,46.0 56.7,45.1 57.7,44.2 58.7,43.2 59.7,42.3 60.8,41.6 62.8,40.3 64.8,39.1 66.9,37.9 68.9,36.6 71.0,35.4 73.0,34.6 75.1,33.8 77.1,33.0 79.2,32.2 81.2,31.1 83.3,30.3 85.3,29.7 87.4,29.3 89.4,28.6 91.5,27.9 93.5,27.4 101.7,25.0 109.9,22.6 118.1,21.8 126.3,21.0 134.5,20.1 142.6,19.3 150.8,18.5 159.0,17.7 175.4,16.1 191.8,15.3 208.1,14.3 224.5,13.5 240.9,12.7 257.3,11.9 273.7,10.8 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1084, -150, 214, 154, 1134, -125, -11, -129, 1321]<br>coef: [-52, -87, -76, -58, 125, 86, 162, 81]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/02-sony-fl2w.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/02-sony-fl2w.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="sony-fl3w">
+      <div class="card-head">
+        <span class="no">03</span>
+        <div>
+          <h2>FL3</h2>
+          <code>sony-fl3w</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="sony-fl3w 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,145.1 28.5,143.9 28.8,142.7 29.0,141.3 29.3,139.9 29.5,138.3 29.8,136.6 30.0,134.8 30.3,133.1 30.6,131.4 30.8,129.5 31.1,127.7 31.3,125.8 31.6,123.7 31.8,121.7 32.1,119.5 32.4,117.8 32.6,116.0 32.9,114.1 33.1,112.2 33.4,110.2 33.6,108.6 33.9,107.0 34.1,105.2 34.4,103.6 34.7,101.9 34.9,100.4 35.2,99.2 35.4,97.7 35.7,96.3 35.9,95.0 36.2,93.5 36.7,91.2 37.2,89.0 37.7,86.6 38.2,84.2 38.7,81.9 39.3,80.3 39.8,78.5 40.3,76.7 40.8,74.9 41.3,73.3 41.8,71.4 42.3,70.1 42.8,68.8 43.4,67.4 43.9,66.0 44.4,64.5 45.4,61.7 46.4,59.9 47.4,58.3 48.5,56.4 49.5,54.5 50.5,52.7 51.5,50.8 52.6,49.1 53.6,47.8 54.6,46.6 55.6,45.5 56.7,44.2 57.7,43.1 58.7,41.8 59.7,40.7 60.8,39.9 62.8,38.3 64.8,36.9 66.9,35.3 68.9,33.8 71.0,32.2 73.0,31.4 75.1,30.5 77.1,29.7 79.2,28.6 81.2,27.8 83.3,26.9 85.3,26.4 87.4,26.0 89.4,25.3 91.5,24.8 93.5,24.4 101.7,22.1 109.9,20.0 118.1,19.3 126.3,18.6 134.5,18.0 142.6,17.3 150.8,16.6 159.0,16.0 175.4,14.8 191.8,14.1 208.1,13.5 224.5,12.8 240.9,12.1 257.3,11.3 273.7,10.7 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1171, -157, 153, 13, 921, 263, -126, 33, 1315]<br>coef: [-47, -85, -86, -12, 123, 105, 158, 110]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/03-sony-fl3w.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/03-sony-fl3w.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="zv1m2-in">
+      <div class="card-head">
+        <span class="no">04</span>
+        <div>
+          <h2>IN</h2>
+          <code>zv1m2-in</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="zv1m2-in 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,140.9 28.5,139.6 28.8,138.0 29.0,136.4 29.3,134.7 29.5,132.8 29.8,131.1 30.0,129.2 30.3,127.4 30.6,125.5 30.8,123.8 31.1,121.7 31.3,119.9 31.6,117.8 31.8,116.1 32.1,113.8 32.4,112.2 32.6,110.2 32.9,108.5 33.1,106.4 33.4,104.5 33.6,102.7 33.9,100.7 34.1,98.8 34.4,96.9 34.7,95.2 34.9,93.6 35.2,91.6 35.4,90.0 35.7,88.6 35.9,86.8 36.2,85.4 36.7,82.9 37.2,80.7 37.7,78.5 38.2,76.6 38.7,74.9 39.3,73.3 39.8,72.0 40.3,70.1 40.8,68.9 41.3,67.4 41.8,66.2 42.3,64.8 42.8,63.6 43.4,62.4 43.9,61.3 44.4,60.1 45.4,58.0 46.4,56.0 47.4,54.3 48.5,52.5 49.5,51.1 50.5,49.5 51.5,48.3 52.6,47.1 53.6,45.9 54.6,44.7 55.6,43.8 56.7,42.8 57.7,42.0 58.7,41.2 59.7,40.8 60.8,39.9 62.8,37.4 64.8,34.9 66.9,33.0 68.9,31.7 71.0,30.5 73.0,29.3 75.1,28.5 77.1,27.5 79.2,26.5 81.2,25.4 83.3,24.6 85.3,23.7 87.4,22.5 89.4,21.6 91.5,20.2 93.5,18.6 101.7,18.6 109.9,18.6 118.1,18.6 126.3,18.6 134.5,18.6 142.6,18.6 150.8,18.6 159.0,18.6 175.4,18.6 191.8,18.6 208.1,18.6 224.5,18.6 240.9,18.6 257.3,18.6 273.7,18.6 290.0,18.6" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag">无网格</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1085, -17, -72, 82, 1064, -150, -51, 51, 996]<br>coef: [2, -46, -50, -10, 90, 121, 144, 87]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/04-zv1m2-in.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/04-zv1m2-in.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="zv1m2-pt">
+      <div class="card-head">
+        <span class="no">05</span>
+        <div>
+          <h2>PT</h2>
+          <code>zv1m2-pt</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="zv1m2-pt 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,138.6 28.5,137.2 28.8,135.8 29.0,134.2 29.3,132.3 29.5,130.4 29.8,128.7 30.0,126.9 30.3,125.3 30.6,123.5 30.8,121.7 31.1,119.9 31.3,118.6 31.6,117.0 31.8,115.6 32.1,114.1 32.4,112.6 32.6,111.2 32.9,109.8 33.1,108.4 33.4,107.2 33.6,105.9 33.9,104.4 34.1,103.1 34.4,101.9 34.7,100.5 34.9,99.3 35.2,98.0 35.4,96.7 35.7,95.6 35.9,94.3 36.2,93.2 36.7,91.1 37.2,89.0 37.7,87.1 38.2,85.4 38.7,83.7 39.3,82.1 39.8,80.7 40.3,79.3 40.8,77.8 41.3,76.3 41.8,75.0 42.3,73.4 42.8,72.1 43.4,70.6 43.9,69.4 44.4,68.0 45.4,65.4 46.4,63.2 47.4,61.0 48.5,58.9 49.5,56.9 50.5,55.1 51.5,53.1 52.6,51.5 53.6,49.9 54.6,48.3 55.6,47.0 56.7,45.8 57.7,44.4 58.7,43.1 59.7,42.2 60.8,41.0 62.8,36.7 64.8,32.5 66.9,29.3 68.9,26.9 71.0,24.6 73.0,22.8 75.1,21.3 77.1,20.4 79.2,19.0 81.2,17.8 83.3,17.2 85.3,16.4 87.4,15.6 89.4,15.1 91.5,14.3 93.5,13.2 101.7,13.2 109.9,13.2 118.1,13.2 126.3,13.2 134.5,13.2 142.6,13.2 150.8,13.2 159.0,13.2 175.4,13.2 191.8,13.2 208.1,13.2 224.5,13.2 240.9,13.2 257.3,13.2 273.7,13.2 290.0,13.2" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1075, -99, 43, -39, 1035, -1, 96, -140, 1064]<br>coef: [-22, -21, 20, 7, 108, 138, 150, 135]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/05-zv1m2-pt.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/05-zv1m2-pt.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-provia">
+      <div class="card-head">
+        <span class="no">06</span>
+        <div>
+          <h2>富士 Pro（标准）</h2>
+          <code>fuji-provia</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-provia 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,142.1 28.5,139.8 28.8,137.2 29.0,134.8 29.3,132.7 29.5,130.4 29.8,128.3 30.0,126.1 30.3,124.1 30.6,121.9 30.8,120.1 31.1,117.9 31.3,116.1 31.6,114.2 31.8,112.4 32.1,110.5 32.4,108.9 32.6,107.4 32.9,105.9 33.1,104.1 33.4,102.5 33.6,101.2 33.9,99.9 34.1,98.5 34.4,97.2 34.7,95.9 34.9,94.6 35.2,93.4 35.4,92.2 35.7,91.0 35.9,89.8 36.2,88.6 36.7,86.6 37.2,84.6 37.7,82.7 38.2,80.7 38.7,78.7 39.3,77.3 39.8,75.8 40.3,74.3 40.8,72.9 41.3,71.4 41.8,70.0 42.3,68.6 42.8,67.4 43.4,66.1 43.9,64.9 44.4,63.7 45.4,61.2 46.4,59.5 47.4,57.6 48.5,55.7 49.5,54.0 50.5,52.1 51.5,50.4 52.6,48.7 53.6,47.4 54.6,46.2 55.6,45.0 56.7,43.8 57.7,42.4 58.7,41.2 59.7,40.0 60.8,39.1 62.8,37.4 64.8,35.5 66.9,33.8 68.9,31.9 71.0,30.3 73.0,29.0 75.1,27.8 77.1,26.6 79.2,25.4 81.2,24.1 83.3,23.0 85.3,22.1 87.4,21.2 89.4,20.5 91.5,19.6 93.5,18.6 101.7,15.2 109.9,11.7 118.1,11.6 126.3,11.5 134.5,11.2 142.6,10.9 150.8,10.7 159.0,10.5 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [895, -35, 132, 81, 749, 134, 120, -66, 913]<br>coef: [-114, -55, -8, -46, 126, 140, 153, 100]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/06-fuji-provia.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/06-fuji-provia.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-cc">
+      <div class="card-head">
+        <span class="no">07</span>
+        <div>
+          <h2>富士 CC</h2>
+          <code>fuji-cc</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-cc 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,138.8 28.5,138.0 28.8,137.2 29.0,136.0 29.3,134.7 29.5,133.2 29.8,131.5 30.0,130.2 30.3,128.5 30.6,126.9 30.8,125.1 31.1,123.4 31.3,121.8 31.6,120.2 31.8,118.3 32.1,116.6 32.4,115.2 32.6,113.7 32.9,112.1 33.1,110.6 33.4,109.0 33.6,107.8 33.9,106.5 34.1,105.1 34.4,103.7 34.7,102.4 34.9,101.3 35.2,100.1 35.4,98.9 35.7,97.7 35.9,96.5 36.2,95.3 36.7,93.2 37.2,91.2 37.7,89.1 38.2,87.1 38.7,85.0 39.3,83.4 39.8,81.7 40.3,80.1 40.8,78.3 41.3,76.7 41.8,75.0 42.3,73.7 42.8,72.3 43.4,70.9 43.9,69.6 44.4,68.2 45.4,65.4 46.4,63.6 47.4,61.6 48.5,59.9 49.5,57.9 50.5,55.9 51.5,53.9 52.6,52.1 53.6,50.7 54.6,49.5 55.6,48.0 56.7,46.8 57.7,45.5 58.7,44.2 59.7,43.0 60.8,42.0 62.8,40.2 64.8,38.1 66.9,36.3 68.9,34.5 71.0,32.3 73.0,31.1 75.1,29.8 77.1,28.5 79.2,27.0 81.2,25.7 83.3,24.2 85.3,23.3 87.4,22.2 89.4,21.2 91.5,20.0 93.5,19.0 101.7,14.7 109.9,10.4 118.1,10.3 126.3,10.3 134.5,10.3 142.6,10.1 150.8,10.1 159.0,10.1 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1165, 0, -96, 54, 930, 54, 99, -176, 1148]<br>coef: [-72, -62, -20, -56, 95, 115, 115, 87]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/07-fuji-cc.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/07-fuji-cc.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-nc">
+      <div class="card-head">
+        <span class="no">08</span>
+        <div>
+          <h2>富士 NC</h2>
+          <code>fuji-nc</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-nc 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,140.2 28.5,138.7 28.8,137.0 29.0,135.1 29.3,133.5 29.5,131.9 29.8,130.4 30.0,128.7 30.3,127.1 30.6,125.4 30.8,123.5 31.1,121.8 31.3,119.9 31.6,118.2 31.8,116.4 32.1,114.4 32.4,112.6 32.6,110.6 32.9,108.6 33.1,106.9 33.4,104.9 33.6,103.1 33.9,101.3 34.1,99.5 34.4,97.7 34.7,95.9 34.9,94.3 35.2,92.6 35.4,91.1 35.7,89.2 35.9,87.8 36.2,85.9 36.7,83.4 37.2,80.7 37.7,78.1 38.2,75.3 38.7,72.6 39.3,70.6 39.8,68.5 40.3,66.4 40.8,64.4 41.3,62.1 41.8,60.1 42.3,58.5 42.8,57.1 43.4,55.5 43.9,54.0 44.4,52.4 45.4,49.2 46.4,47.5 47.4,45.8 48.5,43.9 49.5,42.0 50.5,40.4 51.5,38.4 52.6,36.7 53.6,35.5 54.6,34.6 55.6,33.4 56.7,32.5 57.7,31.3 58.7,30.3 59.7,29.1 60.8,28.6 62.8,27.1 64.8,25.8 66.9,24.5 68.9,23.2 71.0,21.6 73.0,20.6 75.1,19.7 77.1,18.8 79.2,17.8 81.2,16.9 83.3,15.8 85.3,15.5 87.4,14.9 89.4,14.5 91.5,14.0 93.5,13.6 101.7,11.7 109.9,10.0 118.1,10.0 126.3,10.0 134.5,10.0 142.6,10.0 150.8,10.0 159.0,10.0 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [942, -95, -1, -31, 771, 108, 72, -181, 953]<br>coef: [-69, -118, -1, -104, 79, 100, 83, 76]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/08-fuji-nc.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/08-fuji-nc.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-reala">
+      <div class="card-head">
+        <span class="no">09</span>
+        <div>
+          <h2>富士 RA</h2>
+          <code>fuji-reala</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-reala 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,145.2 28.5,142.9 28.8,140.7 29.0,138.4 29.3,135.9 29.5,133.2 29.8,130.7 30.0,128.2 30.3,126.1 30.6,123.8 30.8,121.4 31.1,119.3 31.3,117.6 31.6,115.6 31.8,113.7 32.1,112.0 32.4,110.2 32.6,108.8 32.9,107.2 33.1,105.6 33.4,104.0 33.6,102.7 33.9,101.5 34.1,100.1 34.4,98.5 34.7,97.2 34.9,96.0 35.2,94.8 35.4,93.6 35.7,92.4 35.9,91.1 36.2,89.9 36.7,87.9 37.2,85.8 37.7,83.7 38.2,81.5 38.7,79.5 39.3,77.8 39.8,76.2 40.3,74.5 40.8,73.0 41.3,71.3 41.8,69.8 42.3,68.4 42.8,66.9 43.4,65.8 43.9,64.4 44.4,63.3 45.4,60.5 46.4,58.7 47.4,56.9 48.5,54.9 49.5,53.2 50.5,51.3 51.5,49.6 52.6,47.8 53.6,46.4 54.6,45.2 55.6,43.9 56.7,42.7 57.7,41.2 58.7,40.0 59.7,38.8 60.8,37.9 62.8,36.2 64.8,34.6 66.9,32.9 68.9,31.1 71.0,29.4 73.0,28.3 75.1,27.3 77.1,26.2 79.2,25.2 81.2,24.1 83.3,23.2 85.3,22.4 87.4,21.6 89.4,20.8 91.5,20.0 93.5,19.2 101.7,16.1 109.9,12.9 118.1,12.7 126.3,12.3 134.5,11.9 142.6,11.6 150.8,11.1 159.0,10.8 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1060, 105, -141, 64, 796, 104, 81, 166, 743]<br>coef: [-90, -33, 13, -41, 118, 90, 141, 62]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/09-fuji-reala.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/09-fuji-reala.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-nn">
+      <div class="card-head">
+        <span class="no">10</span>
+        <div>
+          <h2>富士 NN</h2>
+          <code>fuji-nn</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-nn 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,143.9 28.5,140.3 28.8,136.7 29.0,133.1 29.3,130.3 29.5,127.7 29.8,125.0 30.0,122.3 30.3,120.2 30.6,118.1 30.8,116.1 31.1,114.0 31.3,112.1 31.6,110.4 31.8,108.5 32.1,106.6 32.4,105.2 32.6,103.7 32.9,102.3 33.1,100.8 33.4,99.2 33.6,98.0 33.9,96.7 34.1,95.5 34.4,94.2 34.7,93.0 34.9,91.9 35.2,90.8 35.4,89.6 35.7,88.4 35.9,87.4 36.2,86.3 36.7,84.4 37.2,82.7 37.7,80.9 38.2,79.0 38.7,77.1 39.3,75.7 39.8,74.2 40.3,72.7 40.8,71.3 41.3,69.8 41.8,68.4 42.3,67.2 42.8,65.8 43.4,64.6 43.9,63.4 44.4,62.2 45.4,59.9 46.4,58.1 47.4,56.4 48.5,54.8 49.5,53.2 50.5,51.3 51.5,49.7 52.6,48.2 53.6,46.8 54.6,45.8 55.6,44.6 56.7,43.5 57.7,42.4 58.7,41.1 59.7,40.0 60.8,39.2 62.8,37.7 64.8,35.9 66.9,34.3 68.9,32.9 71.0,31.1 73.0,29.9 75.1,28.9 77.1,27.7 79.2,26.6 81.2,25.4 83.3,24.4 85.3,23.4 87.4,22.5 89.4,21.7 91.5,20.9 93.5,20.0 101.7,16.5 109.9,12.9 118.1,12.7 126.3,12.3 134.5,11.7 142.6,11.5 150.8,11.1 159.0,10.7 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [952, -22, 7, 6, 794, 124, -34, 92, 847]<br>coef: [-144, -62, -5, -61, 109, 104, 109, 70]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/10-fuji-nn.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/10-fuji-nn.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="fuji-acros">
+      <div class="card-head">
+        <span class="no">11</span>
+        <div>
+          <h2>富士 AC（黑白）</h2>
+          <code>fuji-acros</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="fuji-acros 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,144.0 28.5,141.9 28.8,139.9 29.0,137.8 29.3,135.6 29.5,133.4 29.8,131.2 30.0,129.0 30.3,127.0 30.6,125.1 30.8,123.1 31.1,121.1 31.3,119.1 31.6,117.3 31.8,115.3 32.1,113.3 32.4,111.7 32.6,110.0 32.9,108.4 33.1,106.8 33.4,105.1 33.6,103.9 33.9,102.5 34.1,101.3 34.4,100.0 34.7,98.8 34.9,97.5 35.2,96.1 35.4,94.8 35.7,93.5 35.9,92.2 36.2,90.8 36.7,89.1 37.2,87.5 37.7,85.8 38.2,84.0 38.7,82.5 39.3,80.6 39.8,78.9 40.3,77.1 40.8,75.4 41.3,73.7 41.8,72.0 42.3,70.8 42.8,69.6 43.4,68.4 43.9,67.2 44.4,66.0 45.4,63.6 46.4,61.8 47.4,60.1 48.5,58.4 49.5,56.7 50.5,54.9 51.5,53.2 52.6,51.5 53.6,50.4 54.6,49.2 55.6,48.2 56.7,47.1 57.7,45.9 58.7,44.8 59.7,43.8 60.8,42.7 62.8,40.7 64.8,38.7 66.9,36.6 68.9,34.6 71.0,32.6 73.0,31.1 75.1,29.7 77.1,28.3 79.2,26.9 81.2,25.4 83.3,24.0 85.3,23.2 87.4,22.4 89.4,21.4 91.5,20.6 93.5,19.8 101.7,16.4 109.9,13.1 118.1,12.7 126.3,12.4 134.5,12.1 142.6,11.9 150.8,11.5 159.0,11.2 175.4,10.7 191.8,10.5 208.1,10.4 224.5,10.4 240.9,10.3 257.3,10.1 273.7,10.1 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag">无网格</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [338, 511, 114, 326, 492, 110, 338, 511, 114]<br>coef: [0, 0, 0, 0, 0, 0, 0, 0]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/11-fuji-acros.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/11-fuji-acros.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="ricoh-gr-pos">
+      <div class="card-head">
+        <span class="no">12</span>
+        <div>
+          <h2>GR 正片</h2>
+          <code>ricoh-gr-pos</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="ricoh-gr-pos 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,139.0 28.5,138.3 28.8,137.8 29.0,137.2 29.3,136.2 29.5,135.2 29.8,133.9 30.0,132.7 30.3,131.6 30.6,130.7 30.8,129.5 31.1,128.6 31.3,127.3 31.6,125.9 31.8,124.5 32.1,123.3 32.4,121.7 32.6,120.3 32.9,118.9 33.1,117.6 33.4,116.1 33.6,114.8 33.9,113.4 34.1,112.0 34.4,110.6 34.7,109.2 34.9,107.8 35.2,106.6 35.4,105.3 35.7,103.9 35.9,102.5 36.2,101.1 36.7,98.8 37.2,96.5 37.7,94.2 38.2,91.8 38.7,89.5 39.3,87.6 39.8,86.2 40.3,84.4 40.8,82.7 41.3,81.0 41.8,79.3 42.3,77.7 42.8,76.2 43.4,74.6 43.9,73.1 44.4,71.4 45.4,68.1 46.4,66.0 47.4,63.8 48.5,61.4 49.5,59.3 50.5,57.1 51.5,54.7 52.6,52.5 53.6,51.1 54.6,49.9 55.6,48.4 56.7,47.1 57.7,45.5 58.7,44.3 59.7,42.8 60.8,41.2 62.8,37.9 64.8,34.5 66.9,31.1 68.9,27.7 71.0,24.4 73.0,21.8 75.1,19.4 77.1,17.2 79.2,14.7 81.2,12.4 83.3,10.0 85.3,10.0 87.4,10.0 89.4,10.0 91.5,10.0 93.5,10.0 101.7,10.0 109.9,10.0 118.1,10.0 126.3,10.0 134.5,10.0 142.6,10.0 150.8,10.0 159.0,10.0 175.4,10.0 191.8,10.0 208.1,10.0 224.5,10.0 240.9,10.0 257.3,10.0 273.7,10.0 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1357, -131, -83, -13, 1386, -189, 31, 38, 1167]<br>coef: [-44, -86, -36, -66, 88, 102, 122, 93]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/12-ricoh-gr-pos.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/12-ricoh-gr-pos.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="ricoh-gr-neg">
+      <div class="card-head">
+        <span class="no">13</span>
+        <div>
+          <h2>GR 负片</h2>
+          <code>ricoh-gr-neg</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="ricoh-gr-neg 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,141.1 28.5,140.7 28.8,140.0 29.0,139.2 29.3,138.0 29.5,136.7 29.8,135.4 30.0,133.8 30.3,132.2 30.6,130.6 30.8,129.0 31.1,127.3 31.3,125.8 31.6,124.2 31.8,122.6 32.1,120.9 32.4,119.4 32.6,117.9 32.9,116.2 33.1,114.5 33.4,112.9 33.6,111.4 33.9,110.2 34.1,108.8 34.4,107.3 34.7,106.1 34.9,104.8 35.2,103.6 35.4,102.5 35.7,101.3 35.9,100.0 36.2,98.8 36.7,96.7 37.2,94.6 37.7,92.3 38.2,90.2 38.7,87.8 39.3,85.8 39.8,83.9 40.3,81.8 40.8,79.8 41.3,77.8 41.8,75.7 42.3,74.3 42.8,73.0 43.4,71.7 43.9,70.1 44.4,68.8 45.4,65.7 46.4,63.6 47.4,61.6 48.5,59.2 49.5,56.9 50.5,54.8 51.5,52.5 52.6,50.0 53.6,48.6 54.6,47.2 55.6,45.6 56.7,44.2 57.7,42.6 58.7,41.1 59.7,39.5 60.8,38.1 62.8,35.5 64.8,33.0 66.9,30.3 68.9,27.7 71.0,24.9 73.0,22.5 75.1,20.1 77.1,17.7 79.2,15.3 81.2,13.1 83.3,10.7 85.3,10.7 87.4,10.7 89.4,10.7 91.5,10.7 93.5,10.7 101.7,10.7 109.9,10.7 118.1,10.7 126.3,10.7 134.5,10.7 142.6,10.7 150.8,10.7 159.0,10.7 175.4,10.7 191.8,10.7 208.1,10.7 224.5,10.7 240.9,10.5 257.3,10.5 273.7,10.5 290.0,10.5" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1234, -415, 266, 193, 1040, 4, 19, -75, 1276]<br>coef: [-18, -113, -18, -79, 83, 116, 91, 94]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/13-ricoh-gr-neg.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/13-ricoh-gr-neg.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="leica-m9-standard">
+      <div class="card-head">
+        <span class="no">14</span>
+        <div>
+          <h2>徕卡 M9</h2>
+          <code>leica-m9-standard</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="leica-m9-standard 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,141.3 28.5,139.5 28.8,137.9 29.0,136.2 29.3,133.9 29.5,131.4 29.8,129.0 30.0,126.6 30.3,124.5 30.6,122.2 30.8,119.9 31.1,117.7 31.3,115.6 31.6,113.2 31.8,110.8 32.1,108.6 32.4,106.3 32.6,103.9 32.9,101.7 33.1,99.3 33.4,97.2 33.6,95.1 33.9,93.2 34.1,91.2 34.4,89.2 34.7,87.2 34.9,85.8 35.2,84.3 35.4,82.9 35.7,81.4 35.9,79.9 36.2,78.5 36.7,76.3 37.2,74.2 37.7,72.0 38.2,70.0 38.7,67.8 39.3,66.1 39.8,64.4 40.3,62.5 40.8,60.9 41.3,59.2 41.8,57.5 42.3,56.1 42.8,54.8 43.4,53.5 43.9,52.1 44.4,50.8 45.4,48.2 46.4,46.4 47.4,45.0 48.5,43.4 49.5,41.6 50.5,40.0 51.5,38.3 52.6,36.7 53.6,35.1 54.6,33.4 55.6,31.8 56.7,29.9 57.7,28.3 58.7,26.8 59.7,25.0 60.8,24.2 62.8,22.5 64.8,20.8 66.9,19.2 68.9,17.4 71.0,15.7 73.0,14.8 75.1,14.0 77.1,13.1 79.2,12.1 81.2,11.3 83.3,10.4 85.3,10.4 87.4,10.4 89.4,10.4 91.5,10.4 93.5,10.3 101.7,10.3 109.9,10.3 118.1,10.3 126.3,10.3 134.5,10.3 142.6,10.1 150.8,10.1 159.0,10.1 175.4,10.1 191.8,10.1 208.1,10.1 224.5,10.1 240.9,10.1 257.3,10.1 273.7,10.1 290.0,10.1" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [992, -178, -76, 30, 908, -127, -4, -305, 1103]<br>coef: [-52, -74, -34, -78, 73, 82, 76, 83]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/14-leica-m9-standard.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/14-leica-m9-standard.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="kodak-portra-400">
+      <div class="card-head">
+        <span class="no">15</span>
+        <div>
+          <h2>柯达 Portra400</h2>
+          <code>kodak-portra-400</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="kodak-portra-400 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,140.3 28.5,139.2 28.8,138.2 29.0,137.1 29.3,135.5 29.5,134.0 29.8,132.3 30.0,130.6 30.3,129.1 30.6,127.4 30.8,125.8 31.1,124.2 31.3,122.7 31.6,121.3 31.8,119.8 32.1,118.3 32.4,117.0 32.6,115.7 32.9,114.4 33.1,113.0 33.4,111.7 33.6,110.5 33.9,109.2 34.1,107.8 34.4,106.5 34.7,105.3 34.9,104.0 35.2,102.7 35.4,101.5 35.7,100.3 35.9,98.9 36.2,97.6 36.7,95.5 37.2,93.4 37.7,91.2 38.2,89.1 38.7,87.0 39.3,85.4 39.8,83.8 40.3,82.1 40.8,80.6 41.3,78.9 41.8,77.1 42.3,75.5 42.8,73.9 43.4,72.3 43.9,70.8 44.4,69.2 45.4,65.8 46.4,63.7 47.4,61.4 48.5,59.1 49.5,56.7 50.5,54.4 51.5,52.0 52.6,49.6 53.6,48.6 54.6,47.4 55.6,46.2 56.7,44.8 57.7,43.8 58.7,42.3 59.7,41.2 60.8,40.0 62.8,37.8 64.8,35.4 66.9,33.0 68.9,30.7 71.0,28.3 73.0,27.3 75.1,26.2 77.1,25.4 79.2,24.2 81.2,23.3 83.3,22.1 85.3,21.8 87.4,21.4 89.4,21.3 91.5,20.9 93.5,20.6 101.7,19.3 109.9,18.1 118.1,17.7 126.3,17.2 134.5,16.6 142.6,16.1 150.8,15.5 159.0,15.2 175.4,14.1 191.8,13.5 208.1,13.1 224.5,12.4 240.9,11.7 257.3,11.2 273.7,10.7 290.0,10.0" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1283, -146, -53, 66, 1290, -208, 14, -281, 1413]<br>coef: [-37, -77, -33, -76, 86, 92, 93, 92]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/15-kodak-portra-400.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/15-kodak-portra-400.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="kodak-gold-200">
+      <div class="card-head">
+        <span class="no">16</span>
+        <div>
+          <h2>柯达 Gold200</h2>
+          <code>kodak-gold-200</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="kodak-gold-200 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,139.1 28.5,139.1 28.8,139.1 29.0,139.1 29.3,137.5 29.5,135.8 29.8,134.2 30.0,132.6 30.3,130.0 30.6,127.8 30.8,125.8 31.1,123.5 31.3,121.7 31.6,119.9 31.8,118.3 32.1,116.8 32.4,114.9 32.6,113.3 32.9,111.6 33.1,109.8 33.4,108.0 33.6,106.4 33.9,104.7 34.1,102.9 34.4,101.1 34.7,99.3 34.9,97.6 35.2,96.0 35.4,94.3 35.7,92.7 35.9,91.0 36.2,89.4 36.7,86.7 37.2,83.9 37.7,81.5 38.2,78.9 38.7,76.5 39.3,74.5 39.8,72.3 40.3,70.5 40.8,68.5 41.3,66.6 41.8,64.5 42.3,62.8 42.8,60.8 43.4,58.8 43.9,56.9 44.4,55.1 45.4,51.2 46.4,49.1 47.4,47.4 48.5,45.1 49.5,43.1 50.5,41.2 51.5,39.1 52.6,37.1 53.6,36.7 54.6,35.9 55.6,35.4 56.7,34.9 57.7,34.3 58.7,33.7 59.7,33.1 60.8,32.6 62.8,31.4 64.8,30.3 66.9,29.1 68.9,27.9 71.0,26.8 73.0,26.8 75.1,26.8 77.1,26.8 79.2,26.8 81.2,26.8 83.3,26.8 85.3,26.8 87.4,26.8 89.4,26.8 91.5,26.8 93.5,26.8 101.7,26.8 109.9,26.8 118.1,25.3 126.3,24.0 134.5,22.2 142.6,20.9 150.8,19.6 159.0,18.2 175.4,15.2 191.8,14.5 208.1,13.9 224.5,13.1 240.9,12.4 257.3,11.7 273.7,10.9 290.0,10.3" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1206, -132, -36, 67, 1151, -171, 21, -258, 1282]<br>coef: [-37, -84, -45, -85, 77, 81, 82, 79]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/16-kodak-gold-200.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/16-kodak-gold-200.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="kodak-2383">
+      <div class="card-head">
+        <span class="no">17</span>
+        <div>
+          <h2>柯达 2383</h2>
+          <code>kodak-2383</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="kodak-2383 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,139.6 28.5,139.4 28.8,139.1 29.0,138.8 29.3,137.6 29.5,136.6 29.8,135.5 30.0,134.4 30.3,132.6 30.6,130.7 30.8,129.0 31.1,127.1 31.3,125.3 31.6,123.5 31.8,121.9 32.1,120.1 32.4,118.3 32.6,116.4 32.9,114.6 33.1,112.6 33.4,110.8 33.6,108.8 33.9,106.8 34.1,104.8 34.4,102.8 34.7,100.7 34.9,98.8 35.2,96.8 35.4,95.0 35.7,92.8 35.9,91.0 36.2,89.0 36.7,86.3 37.2,83.4 37.7,80.7 38.2,77.8 38.7,75.1 39.3,73.1 39.8,71.2 40.3,69.2 40.8,67.2 41.3,65.2 41.8,63.2 42.3,61.4 42.8,59.9 43.4,58.1 43.9,56.4 44.4,54.7 45.4,51.3 46.4,49.5 47.4,47.9 48.5,46.0 49.5,44.3 50.5,42.4 51.5,40.8 52.6,39.0 53.6,37.8 54.6,36.9 55.6,35.8 56.7,34.7 57.7,33.7 58.7,32.6 59.7,31.5 60.8,30.9 62.8,29.3 64.8,27.7 66.9,26.2 68.9,24.8 71.0,23.2 73.0,22.9 75.1,22.5 77.1,22.1 79.2,21.7 81.2,21.3 83.3,21.0 85.3,21.0 87.4,20.8 89.4,20.5 91.5,20.4 93.5,20.1 101.7,19.2 109.9,18.2 118.1,18.0 126.3,17.7 134.5,17.3 142.6,16.9 150.8,16.6 159.0,16.2 175.4,15.6 191.8,15.1 208.1,14.7 224.5,14.3 240.9,13.9 257.3,13.3 273.7,13.1 290.0,12.7" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1207, -283, -9, 28, 1100, -173, 9, -313, 1262]<br>coef: [-41, -88, -65, -95, 72, 68, 70, 68]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/17-kodak-2383.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/17-kodak-2383.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+    <article class="card" id="cinestill-800t">
+      <div class="card-head">
+        <span class="no">18</span>
+        <div>
+          <h2>CineStill 800T</h2>
+          <code>cinestill-800t</code>
+        </div>
+      </div>
+      <div class="plot"><svg viewBox="0 0 300 168" width="300" height="168" role="img" aria-label="cinestill-800t 色调曲线"><rect x="28" y="10" width="262" height="136" class="frame"/><line x1="93.5" y1="10" x2="93.5" y2="146" class="g"/><line x1="28" y1="44.0" x2="290" y2="44.0" class="g"/><line x1="159.0" y1="10" x2="159.0" y2="146" class="g"/><line x1="28" y1="78.0" x2="290" y2="78.0" class="g"/><line x1="224.5" y1="10" x2="224.5" y2="146" class="g"/><line x1="28" y1="112.0" x2="290" y2="112.0" class="g"/><line x1="28" y1="146" x2="290" y2="10" class="diag"/><polyline points="28.3,139.0 28.5,139.0 28.8,139.0 29.0,138.8 29.3,137.5 29.5,135.9 29.8,134.6 30.0,133.0 30.3,131.2 30.6,129.4 30.8,127.5 31.1,125.7 31.3,124.2 31.6,122.7 31.8,121.3 32.1,119.8 32.4,118.1 32.6,116.6 32.9,115.0 33.1,113.6 33.4,112.1 33.6,110.5 33.9,109.0 34.1,107.7 34.4,106.3 34.7,104.8 34.9,103.5 35.2,102.0 35.4,100.5 35.7,99.2 35.9,97.7 36.2,96.4 36.7,94.0 37.2,91.6 37.7,89.1 38.2,86.8 38.7,84.3 39.3,82.5 39.8,80.3 40.3,78.3 40.8,76.5 41.3,74.5 41.8,72.3 42.3,70.6 42.8,68.8 43.4,67.0 43.9,65.2 44.4,63.3 45.4,59.6 46.4,57.3 47.4,54.9 48.5,52.5 49.5,50.1 50.5,47.8 51.5,45.4 52.6,43.1 53.6,41.8 54.6,40.6 55.6,39.4 56.7,38.1 57.7,37.0 58.7,35.7 59.7,34.6 60.8,33.5 62.8,31.7 64.8,29.7 66.9,27.7 68.9,25.8 71.0,23.7 73.0,23.7 75.1,23.7 77.1,23.7 79.2,23.6 81.2,23.6 83.3,23.6 85.3,23.6 87.4,23.6 89.4,23.6 91.5,23.6 93.5,23.6 101.7,23.6 109.9,23.6 118.1,22.9 126.3,22.2 134.5,21.7 142.6,21.0 150.8,20.2 159.0,19.7 175.4,18.1 191.8,17.0 208.1,15.8 224.5,14.8 240.9,13.6 257.3,12.4 273.7,11.5 290.0,10.1" class="curve"/><text x="24" y="18" class="ax" text-anchor="end">1023</text><text x="24" y="146" class="ax" text-anchor="end">0</text><text x="28" y="161" class="ax" text-anchor="middle">0</text><text x="290" y="161" class="ax" text-anchor="end">8191</text></svg></div>
+      <div class="tags"><span class="tag on">3D 网格 405</span><span class="tag">rev 5</span></div>
+      <p class="meta">矩阵 Q10: [1153, -134, -39, 75, 1247, -191, 17, -273, 1485]<br>coef: [-39, -77, -40, -91, 77, 79, 72, 84]</p>
+      <div class="dl">
+        <a class="btn primary" href="curves/18-cinestill-800t.csv" download>⬇ 下载曲线 CSV</a>
+        <a class="btn" href="curves/18-cinestill-800t.json" download>⬇ 完整配方 JSON</a>
+      </div>
+    </article>
+  </div>
+  <footer>
+    来源：<code>内置优化V5.bin</code>（38832 B），SHA-256 <code>e0cc7586636af37f52b8c33f9e3fb6cf8b8046d4bdcee0f8570a582895960e31</code>，整包 CRC32 <code>0x5c6715ff</code>。<br>
+    CSV 列：index, x_13bit (0..8191, FL_SEG 轴), y_10bit (0..1023), x_norm, y_norm。
+  </footer>
+</div>
+</body>
+</html>
