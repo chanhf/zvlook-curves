@@ -66,4 +66,6 @@ Agfa Ultra / Optima、Portra 100T、Ektachrome 64T、Sensia 等 18 条。
 - 整包 CRC32：`0x5c6715ff`
 - 包内滤镜：SO - 400H⁺¹、SO - Portra 160⁺¹、SO - Portra 400⁺¹、SO - Portra 800⁺¹ +、SO - Agfa Optima 100 II、SO - Agfa Portrait XPS 160、SO - Agfa RSX 50 II、SO - Agfa RSX 200 II、SO - Agfa Ultra 50、SO - Agfa Ultra 100、SO - Fuji 160S、SO - Fuji Sensia 100、SO - Kodak Ektar 25、SO - Kodak Elite 50 II、SO - Kodak Portra 100T、SO - Fuji T64、SO - Kodak Ektachrome 64T、SO - Kodak Elite Chrome 160T
 
-所有包均为 `ZVLOOK01 v1`：20 B 文件头（magic / version=1 / count / entry_size=2156）+ count×2,156 B 记录 + 4 B 整包 CRC32；整包 CRC 与逐条 CRC 校验通过。网页与 README 由 [tools/build_site.py](tools/build_site.py) 扫描 `packs/` 自动生成。
+所有包均为 `ZVLOOK01 v1`：20 B 文件头（magic / version=1 / count / entry_size=2156）+ count×2,156 B 记录 + 4 B 整包 CRC32；整包 CRC 与逐条 CRC 校验通过。网页、sw.js 与 README 由 [tools/build_site.py](tools/build_site.py) 扫描 `packs/` 自动生成。
+
+> 加载优化：页面单文件内联、无外部请求、favicon 内联、gzip 后约 3 KB；鼠标悬停或手指按下下载按钮会预取对应整包；Service Worker 会缓存页面与已下载的整包，第二次打开可秒开/离线查看。

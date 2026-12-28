@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""扫描 packs/ 下的 ZVLOOK01 整包，生成「整包下载」菜单页 index.html 与 README.md。
+"""扫描 packs/ 下的 ZVLOOK01 整包，生成「整包下载」菜单页 index.html、sw.js（离线/秒开缓存）与 README.md。
 
 用法：
     python build_site.py [站点根目录，默认本脚本上一级]
@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import html
-import json
+import re
 import struct
 import sys
 import zlib
@@ -52,6 +52,10 @@ PACK_META = {
 }
 
 DEFAULT_COLOR = "#4cc2ff"
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+           "%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E"
+           "%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='800' "
+           "text-anchor='middle' fill='%234cc2ff'%3EV%3C/text%3E%3C/svg%3E")
 
 
 def parse_bundle(data: bytes) -> dict:
@@ -114,7 +118,15 @@ def collect(root: Path) -> list[dict]:
     return packs
 
 
-def render_html(packs: list[dict], today: str) -> str:
+def minify_html(s: str) -> str:
+    s = re.sub(r"<!--.*?-->", "", s, flags=re.S)
+    s = re.sub(r">\s+<", "><", s)
+    s = re.sub(r"\s{2,}", " ", s)
+    s = re.sub(r"\n\s*", "\n", s)
+    return s.strip()
+
+
+def render_html(packs: list[dict]) -> str:
     total_looks = sum(p["count"] for p in packs)
     total_bytes = sum(p["size"] for p in packs)
     cards = []
@@ -126,105 +138,148 @@ def render_html(packs: list[dict], today: str) -> str:
             for i, lk in enumerate(p["looks"], 1)
         )
         cards.append(f'''
-    <article class="card" id="{html.escape(p['stem'])}" style="--pc:{p['color']}">
-      <div class="card-top">
-        <div class="badge">{idx}</div>
-        <div class="title">
-          <h2>{html.escape(p['title'])}</h2>
-          <code>{html.escape(p['file'])}</code>
-        </div>
-        <div class="count"><b>{p['count']}</b><span>条滤镜</span></div>
-      </div>
-      <p class="desc">{html.escape(p['desc'])}</p>
-      <div class="tags">
-        <span class="tag on">整包 · {p['count']} 条合一</span>
-        <span class="tag">{p['size']:,} B</span>
-        <span class="tag">CRC {p['file_crc32']}</span>
-        <span class="tag">ZVLOOK01 v1</span>
-      </div>
-      <ol class="looks">{chips}</ol>
-      <div class="dl">
-        <a class="btn primary" href="{html.escape(p['path'])}" download="{html.escape(p['file'])}">⬇ 下载整包 {html.escape(p['file'])}（{p['size']:,} B · {p['count']} 条）</a>
-      </div>
-      <p class="sha" title="SHA-256">sha256: {p['sha256']}</p>
-    </article>''')
-    return f'''<!doctype html>
+<article class="card" id="{html.escape(p['stem'])}" style="--pc:{p['color']}">
+<div class="card-top">
+<div class="badge">{idx}</div>
+<div class="title"><h2>{html.escape(p['title'])}</h2><code>{html.escape(p['file'])}</code></div>
+<div class="count"><b>{p['count']}</b><span>条滤镜</span></div>
+</div>
+<p class="desc">{html.escape(p['desc'])}</p>
+<div class="tags"><span class="tag on">整包 · {p['count']} 条合一</span><span class="tag">{p['size']:,} B</span><span class="tag">CRC {p['file_crc32']}</span><span class="tag">ZVLOOK01 v1</span></div>
+<ol class="looks">{chips}</ol>
+<div class="dl"><a class="btn primary" href="{html.escape(p['path'])}" download="{html.escape(p['file'])}">⬇ 下载整包 {html.escape(p['file'])}（{p['size']:,} B · {p['count']} 条）</a></div>
+<p class="sha" title="SHA-256">sha256: {p['sha256']}</p>
+</article>''')
+    page = f'''<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1216">
+<meta name="description" content="A7C 滤镜包整包下载：VSCO 1–5，ZVLOOK01 .bin，复制到 SD 卡 ZVC 即可被 LookPicker 读取。">
 <title>VSCO 1–5 · SD 卡直读整包下载</title>
+<link rel="icon" href="{FAVICON}">
 <style>
-  :root {{ --bg:#0f1216; --panel:#171c23; --line:#2a323d; --txt:#e6edf3; --dim:#8b98a8; --acc:#4cc2ff; --acc2:#7cf29a; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; padding:28px 20px 60px; background:var(--bg); color:var(--txt);
-         font:15px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }}
-  .wrap {{ max-width:1180px; margin:0 auto; }}
-  header h1 {{ margin:0 0 6px; font-size:26px; }}
-  header p {{ margin:0; color:var(--dim); }}
-  .steps {{ margin:16px 0 0; padding:12px 16px; background:var(--panel); border:1px solid var(--line); border-radius:12px; color:var(--dim); font-size:13.5px; }}
-  .steps b {{ color:var(--txt); }}
-  .steps code {{ color:var(--acc); }}
-  .summary {{ display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 24px; }}
-  .pill {{ display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:13px; color:var(--dim); }}
-  .pill b {{ color:var(--txt); }}
-  .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:16px; }}
-  .card {{ background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:12px; }}
-  .card-top {{ display:flex; align-items:center; gap:12px; }}
-  .badge {{ font:800 16px/1 ui-monospace,Consolas,monospace; color:#08131a; background:var(--pc); border-radius:10px; padding:10px 11px; }}
-  .title {{ min-width:0; flex:1; }}
-  .title h2 {{ margin:0; font-size:16.5px; }}
-  .title code {{ color:var(--dim); font-size:12px; }}
-  .count {{ text-align:center; color:var(--dim); font-size:11px; line-height:1.2; }}
-  .count b {{ display:block; color:var(--pc); font-size:22px; }}
-  .desc {{ margin:0; color:#b7c3cf; font-size:13px; min-height:38px; }}
-  .tags {{ display:flex; gap:6px; flex-wrap:wrap; }}
-  .tag {{ font-size:11px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--dim); }}
-  .tag.on {{ border-color:#2e6b4a; color:var(--acc2); }}
-  .looks {{ list-style:none; margin:0; padding:10px 12px; background:#0b0e12; border:1px solid var(--line); border-radius:10px;
-            display:grid; grid-template-columns:1fr; gap:4px 14px; font-size:12.5px; }}
-  .looks li {{ display:flex; align-items:baseline; gap:7px; min-width:0; color:#cfd8e3; }}
-  .looks .n {{ color:#5e6b7a; font:11px/1 ui-monospace,Consolas,monospace; flex:none; }}
-  .looks .nm {{ overflow-wrap:anywhere; }}
-  .looks .ng {{ margin-left:auto; flex:none; font-size:10px; color:#8b98a8; border:1px solid var(--line); border-radius:999px; padding:0 6px; }}
-  .dl {{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }}
-  .btn {{ display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:10px 14px; border-radius:10px;
-          border:1px solid var(--line); background:#1b222b; color:var(--txt); text-decoration:none; font-size:13.5px; }}
-  .btn:hover {{ border-color:var(--pc,var(--acc)); color:var(--pc,var(--acc)); }}
-  .btn.primary {{ width:100%; background:var(--pc,var(--acc)); border-color:var(--pc,var(--acc)); color:#07131b; font-weight:700; }}
-  .btn.primary:hover {{ filter:brightness(1.1); color:#07131b; }}
-  .sha {{ margin:0; color:#64707e; font:10.5px/1.4 ui-monospace,Consolas,monospace; word-break:break-all; }}
-  footer {{ margin-top:26px; color:var(--dim); font-size:12.5px; border-top:1px solid var(--line); padding-top:14px; }}
-  footer code {{ color:#b7c3cf; word-break:break-all; }}
+:root{{--bg:#0f1216;--panel:#171c23;--line:#2a323d;--txt:#e6edf3;--dim:#8b98a8;--acc:#4cc2ff;--acc2:#7cf29a}}
+*{{box-sizing:border-box}}
+html{{-webkit-text-size-adjust:100%}}
+body{{margin:0;padding:28px 20px 60px;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}}
+.wrap{{max-width:1180px;margin:0 auto}}
+header h1{{margin:0 0 6px;font-size:26px}}
+header p{{margin:0;color:var(--dim)}}
+.steps{{margin:16px 0 0;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--dim);font-size:13.5px}}
+.steps b{{color:var(--txt)}}
+.steps code{{color:var(--acc)}}
+.summary{{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}}
+.pill{{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--dim)}}
+.pill b{{color:var(--txt)}}
+.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}}
+.card{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;content-visibility:auto;contain-intrinsic-size:auto 780px}}
+.card-top{{display:flex;align-items:center;gap:12px}}
+.badge{{font:800 16px/1 ui-monospace,Consolas,monospace;color:#08131a;background:var(--pc);border-radius:10px;padding:10px 11px}}
+.title{{min-width:0;flex:1}}
+.title h2{{margin:0;font-size:16.5px}}
+.title code{{color:var(--dim);font-size:12px}}
+.count{{text-align:center;color:var(--dim);font-size:11px;line-height:1.2}}
+.count b{{display:block;color:var(--pc);font-size:22px}}
+.desc{{margin:0;color:#b7c3cf;font-size:13px;min-height:38px}}
+.tags{{display:flex;gap:6px;flex-wrap:wrap}}
+.tag{{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}}
+.tag.on{{border-color:#2e6b4a;color:var(--acc2)}}
+.looks{{list-style:none;margin:0;padding:10px 12px;background:#0b0e12;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:1fr;gap:4px 14px;font-size:12.5px}}
+.looks li{{display:flex;align-items:baseline;gap:7px;min-width:0;color:#cfd8e3}}
+.looks .n{{color:#5e6b7a;font:11px/1 ui-monospace,Consolas,monospace;flex:none}}
+.looks .nm{{overflow-wrap:anywhere}}
+.looks .ng{{margin-left:auto;flex:none;font-size:10px;color:#8b98a8;border:1px solid var(--line);border-radius:999px;padding:0 6px}}
+.dl{{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}}
+.btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1b222b;color:var(--txt);text-decoration:none;font-size:13.5px}}
+.btn:hover{{border-color:var(--pc,var(--acc));color:var(--pc,var(--acc))}}
+.btn.primary{{width:100%;background:var(--pc,var(--acc));border-color:var(--pc,var(--acc));color:#07131b;font-weight:700}}
+.btn.primary:hover{{filter:brightness(1.1);color:#07131b}}
+.sha{{margin:0;color:#64707e;font:10.5px/1.4 ui-monospace,Consolas,monospace;word-break:break-all}}
+footer{{margin-top:26px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}}
+footer code{{color:#b7c3cf;word-break:break-all}}
+@media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>VSCO 1–5 · 整包下载</h1>
-    <p>共 <b>{len(packs)} 个完整滤镜包</b>，每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
-    <div class="steps">
-      <b>用法：</b>点下方「下载整包」→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。
-      5 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。
-    </div>
-  </header>
-  <div class="summary">
-    <span class="pill"><b>{len(packs)}</b> 个整包</span>
-    <span class="pill"><b>{total_looks}</b> 条滤镜（含跨包重复）</span>
-    <span class="pill">最大包 <b>18</b> 条</span>
-    <span class="pill">合计 <b>{total_bytes:,} B</b></span>
-    <span class="pill">RAW 保持原始</span>
-  </div>
-  <div class="grid">{''.join(cards)}
-  </div>
-  <footer>
-    包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。
-    文件放 <code>ZVC\\</code> 即可，无需改相机系统；滤镜版权归原作者所有，仅供个人使用。
-  </footer>
+<header>
+<h1>VSCO 1–5 · 整包下载</h1>
+<p>共 <b>{len(packs)} 个完整滤镜包</b>，每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
+<div class="steps"><b>用法：</b>点下方「下载整包」→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。5 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
+</header>
+<div class="summary">
+<span class="pill"><b>{len(packs)}</b> 个整包</span>
+<span class="pill"><b>{total_looks}</b> 条滤镜（含跨包重复）</span>
+<span class="pill">最大包 <b>18</b> 条</span>
+<span class="pill">合计 <b>{total_bytes:,} B</b></span>
+<span class="pill">RAW 保持原始</span>
 </div>
+<div class="grid">{''.join(cards)}
+</div>
+<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；滤镜版权归原作者所有，仅供个人使用。</footer>
+</div>
+<script>
+(() => {{
+  const pf = a => {{
+    if (!a || a.dataset.pf) return; a.dataset.pf = '1';
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'fetch'; l.href = a.getAttribute('href'); document.head.appendChild(l);
+  }};
+  const hit = e => pf(e.target && e.target.closest && e.target.closest('a[download]'));
+  document.addEventListener('pointerover', hit, {{ passive: true }});
+  document.addEventListener('touchstart', hit, {{ passive: true }});
+  document.addEventListener('focusin', hit);
+  addEventListener('load', () => {{
+    const reg = () => {{ if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {{}}); }};
+    if (window.requestIdleCallback) requestIdleCallback(reg, {{ timeout: 1500 }}); else setTimeout(reg, 900);
+  }});
+}})();
+</script>
 </body>
 </html>
 '''
+    return minify_html(page)
+
+
+def render_sw(version: str) -> str:
+    return f"""/* 自动生成：页面缓存秒开 + 整包缓存优先。版本号随页面/包内容变化自动更新。 */
+const CACHE = 'zvlook-{version}';
+const CORE = ['./', './index.html'];
+
+self.addEventListener('install', e => {{
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+}});
+
+self.addEventListener('activate', e => {{
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+}});
+
+self.addEventListener('fetch', e => {{
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  if (/\\/packs\\/[^/]+\\.bin$/i.test(url.pathname)) {{
+    // 整包文件内容不变：命中缓存直接返回，未命中再走网络并回填
+    e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {{
+      if (res && res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }}
+      return res;
+    }})));
+    return;
+  }}
+  // 页面 / 文本：缓存优先秒开，同时后台刷新最新版本
+  e.respondWith(caches.match(req).then(hit => {{
+    const net = fetch(req).then(res => {{
+      if (res && res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }}
+      return res;
+    }}).catch(() => hit);
+    return hit || net;
+  }}));
+}});
+"""
 
 
 def render_README(packs: list[dict]) -> str:
@@ -260,16 +315,22 @@ def render_README(packs: list[dict]) -> str:
 ## 包内容与校验
 
 {chr(10).join(details)}
-所有包均为 `ZVLOOK01 v1`：20 B 文件头（magic / version=1 / count / entry_size=2156）+ count×2,156 B 记录 + 4 B 整包 CRC32；整包 CRC 与逐条 CRC 校验通过。网页与 README 由 [tools/build_site.py](tools/build_site.py) 扫描 `packs/` 自动生成。
+所有包均为 `ZVLOOK01 v1`：20 B 文件头（magic / version=1 / count / entry_size=2156）+ count×2,156 B 记录 + 4 B 整包 CRC32；整包 CRC 与逐条 CRC 校验通过。网页、sw.js 与 README 由 [tools/build_site.py](tools/build_site.py) 扫描 `packs/` 自动生成。
+
+> 加载优化：页面单文件内联、无外部请求、favicon 内联、gzip 后约 3 KB；鼠标悬停或手指按下下载按钮会预取对应整包；Service Worker 会缓存页面与已下载的整包，第二次打开可秒开/离线查看。
 """
 
 
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     packs = collect(root)
-    (root / "index.html").write_text(render_html(packs, ""), encoding="utf-8")
+    page = render_html(packs)
+    ver = hashlib.sha256(page.encode("utf-8") + b"".join(
+        bytes.fromhex(p["sha256"]) for p in packs)).hexdigest()[:10]
+    (root / "index.html").write_text(page, encoding="utf-8")
+    (root / "sw.js").write_text(render_sw(ver), encoding="utf-8")
     (root / "README.md").write_text(render_README(packs), encoding="utf-8")
-    print(f"wrote {root/'index.html'} / README.md · packs={len(packs)} · looks={sum(p['count'] for p in packs)}")
+    print(f"wrote {root/'index.html'} ({len(page.encode('utf-8'))} B) / sw.js ({ver}) / README.md · packs={len(packs)} · looks={sum(p['count'] for p in packs)}")
     for p in packs:
         print(f"  {p['file']} count={p['count']} size={p['size']} sha256={p['sha256'][:16]}…")
     return 0
