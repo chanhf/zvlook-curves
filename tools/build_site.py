@@ -52,6 +52,9 @@ PACK_META = {
 }
 
 DEFAULT_COLOR = "#4cc2ff"
+# 整包下载走 jsDelivr CDN 加速直链（源文件仍在仓库 packs/ 下，CDN 从仓库读取）
+CDN_BASE = "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/"
+CDN_MIRROR = "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/"
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' rx='14' fill='%230f1216'/%3E"
            "%3Ctext x='32' y='45' font-size='36' font-family='sans-serif' font-weight='800' "
@@ -147,7 +150,7 @@ def render_html(packs: list[dict]) -> str:
 <p class="desc">{html.escape(p['desc'])}</p>
 <div class="tags"><span class="tag on">整包 · {p['count']} 条合一</span><span class="tag">{p['size']:,} B</span><span class="tag">CRC {p['file_crc32']}</span><span class="tag">ZVLOOK01 v1</span></div>
 <ol class="looks">{chips}</ol>
-<div class="dl"><a class="btn primary" href="{html.escape(p['path'])}" download="{html.escape(p['file'])}">⬇ 下载整包 {html.escape(p['file'])}（{p['size']:,} B · {p['count']} 条）</a></div>
+<div class="dl"><a class="btn primary" href="{CDN_BASE}{html.escape(p['file'])}" rel="noopener">⬇ 下载 {html.escape(p['file'])}（{p['count']} 条）</a><a class="btn alt" href="{CDN_MIRROR}{html.escape(p['file'])}" rel="noopener" title="jsDelivr 国内镜像（cdn.jsdmirror.com）">国内<br>镜像</a></div>
 <p class="sha" title="SHA-256">sha256: {p['sha256']}</p>
 </article>''')
     page = f'''<!doctype html>
@@ -194,7 +197,8 @@ header p{{margin:0;color:var(--dim)}}
 .dl{{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}}
 .btn{{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1b222b;color:var(--txt);text-decoration:none;font-size:13.5px}}
 .btn:hover{{border-color:var(--pc,var(--acc));color:var(--pc,var(--acc))}}
-.btn.primary{{width:100%;background:var(--pc,var(--acc));border-color:var(--pc,var(--acc));color:#07131b;font-weight:700}}
+.btn.primary{{flex:1;min-width:0;background:var(--pc,var(--acc));border-color:var(--pc,var(--acc));color:#07131b;font-weight:700}}
+.btn.alt{{flex:none;width:54px;padding:6px 4px;font-size:11px;line-height:1.25;text-align:center;color:var(--dim)}}
 .btn.primary:hover{{filter:brightness(1.1);color:#07131b}}
 .sha{{margin:0;color:#64707e;font:10.5px/1.4 ui-monospace,Consolas,monospace;word-break:break-all}}
 footer{{margin-top:26px;color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);padding-top:14px}}
@@ -207,7 +211,7 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 <header>
 <h1>VSCO 1–5 · 整包下载</h1>
 <p>共 <b>{len(packs)} 个完整滤镜包</b>，每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
-<div class="steps"><b>用法：</b>点下方「下载整包」→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。5 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
+<div class="steps"><b>用法：</b>点下方「下载整包」（走 jsDelivr CDN 加速直链，国内打不开就用右侧「国内镜像」）→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。5 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
 </header>
 <div class="summary">
 <span class="pill"><b>{len(packs)}</b> 个整包</span>
@@ -218,15 +222,15 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 </div>
 <div class="grid">{''.join(cards)}
 </div>
-<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；滤镜版权归原作者所有，仅供个人使用。</footer>
+<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；下载通过 jsDelivr CDN 加速直链（cdn.jsdelivr.net / 国内镜像 cdn.jsdmirror.com）指向仓库 <code>packs/</code> 原包。滤镜版权归原作者所有，仅供个人使用。</footer>
 </div>
 <script>
 (() => {{
   const pf = a => {{
     if (!a || a.dataset.pf) return; a.dataset.pf = '1';
-    const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'fetch'; l.href = a.getAttribute('href'); document.head.appendChild(l);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.getAttribute('href'); document.head.appendChild(l);
   }};
-  const hit = e => pf(e.target && e.target.closest && e.target.closest('a[download]'));
+  const hit = e => pf(e.target && e.target.closest && e.target.closest('.dl a'));
   document.addEventListener('pointerover', hit, {{ passive: true }});
   document.addEventListener('touchstart', hit, {{ passive: true }});
   document.addEventListener('focusin', hit);
@@ -285,13 +289,14 @@ self.addEventListener('fetch', e => {{
 def render_README(packs: list[dict]) -> str:
     rows = []
     for i, p in enumerate(packs, 1):
-        rows.append(f"| {i} | **{p['stem']}** | {p['title']} | {p['count']} 条 | {p['size']:,} B | [packs/{p['file']}](packs/{p['file']}) |")
+        rows.append(f"| {i} | **{p['stem']}** | {p['title']} | {p['count']} 条 | {p['size']:,} B | [CDN 下载]({CDN_BASE}{p['file']}) · [国内镜像]({CDN_MIRROR}{p['file']}) |")
     details = []
     for p in packs:
         names = "、".join(lk["name"] for lk in p["looks"])
         details.append(f"### {p['stem']} · {p['title']}（{p['count']} 条 · {p['size']:,} B）\n\n"
                        f"{p['desc']}\n\n"
-                       f"- 下载：[{p['file']}](packs/{p['file']})\n"
+                       f"- 下载（CDN 加速）：{CDN_BASE}{p['file']}（国内镜像：{CDN_MIRROR}{p['file']}）\n"
+                       f"- 仓库源文件：[packs/{p['file']}](packs/{p['file']})\n"
                        f"- SHA-256：`{p['sha256']}`\n"
                        f"- 整包 CRC32：`{p['file_crc32']}`\n"
                        f"- 包内滤镜：{names}\n")
