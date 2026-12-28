@@ -16,6 +16,7 @@ import struct
 import sys
 import zlib
 from pathlib import Path
+from urllib.parse import quote
 
 MAGIC = b"ZVLOOK01"
 ENTRY_SIZE = 2156
@@ -28,26 +29,49 @@ PACK_META = {
         "title": "VSCO 1 · 经典负片与黑白",
         "desc": "Kodak Gold / Portra、Fuji Superia、Ilford HP5、TRI-X 等 18 条经典负片与黑白。",
         "color": "#ffb85c",
+        "author": "Evan",
     },
     "VSCO2": {
         "title": "VSCO 2 · 人像负片 / 宝丽来 / 反转片",
         "desc": "Portra 400 系列、Polaroid 690/669、Fuji Astia / Provia / Velvia 等人像与反转片 18 条。",
         "color": "#ff8f9a",
+        "author": "Evan",
     },
     "VSCO3": {
         "title": "VSCO 3 · 反转片精选",
         "desc": "Kodak E200 / E100G / E100VS、Fuji Velvia / Provia / Astia 等 10 条反转片。",
         "color": "#7cf29a",
+        "author": "Evan",
     },
     "VSCO4": {
         "title": "VSCO 4 · 消费负片与宝丽来",
         "desc": "Agfa Vista、Kodak Ektar / Gold / UltraMax、Polaroid、灯光片等 18 条。",
         "color": "#6ecbff",
+        "author": "Evan",
     },
     "VSCO5": {
         "title": "VSCO 5 · 经典负片与灯光片",
         "desc": "Agfa Ultra / Optima、Portra 100T、Ektachrome 64T、Sensia 等 18 条。",
         "color": "#c39bff",
+        "author": "Evan",
+    },
+    "日夜胶卷": {
+        "title": "日夜胶卷 · 13 款电影与胶卷模拟",
+        "desc": "5207 Daylight / 5219 Tungsten、Portra 400、Gold 200、Ektar 100、Provia 100F 等 13 款日夜胶卷风格。",
+        "color": "#ffa94d",
+        "author": "小红书：郑星星儿",
+    },
+    "GLOAM": {
+        "title": "GLOAM · 16 款胶片与理光风格",
+        "desc": "T3 5205E / 5207 / 5219、GRD 理光正片 / 负片 / 经典 / 黑白、FX、U2 等 16 款。",
+        "color": "#a78bfa",
+        "author": "小红书：郑星星儿",
+    },
+    "星星净色集-6款": {
+        "title": "星星净色集 · 6 款清透色调",
+        "desc": "白瓷 / 晴昼 / 初芽 / 海盐 / 麦光 / 疏云，6 款清透自然的低饱和色彩。",
+        "color": "#7dd3fc",
+        "author": "小红书：郑星星儿",
     },
 }
 
@@ -97,8 +121,9 @@ def parse_bundle(data: bytes) -> dict:
 
 
 def collect(root: Path) -> list[dict]:
+    order = {k: i for i, k in enumerate(PACK_META)}
     packs = []
-    for p in sorted((root / "packs").glob("*.bin"), key=lambda x: (x.stem.upper(), x.name)):
+    for p in sorted((root / "packs").glob("*.bin"), key=lambda x: (order.get(x.stem, len(order)), x.name)):
         data = p.read_bytes()
         info = parse_bundle(data)
         stem = p.stem
@@ -115,6 +140,7 @@ def collect(root: Path) -> list[dict]:
             "title": meta.get("title") or stem,
             "desc": meta.get("desc", ""),
             "color": meta.get("color", DEFAULT_COLOR),
+            "author": meta.get("author", ""),
         })
     if not packs:
         raise SystemExit("packs/ 下没有 .bin")
@@ -148,9 +174,10 @@ def render_html(packs: list[dict]) -> str:
 <div class="count"><b>{p['count']}</b><span>条滤镜</span></div>
 </div>
 <p class="desc">{html.escape(p['desc'])}</p>
+<div class="author">作者：<b>{html.escape(p['author'])}</b></div>
 <div class="tags"><span class="tag on">整包 · {p['count']} 条合一</span><span class="tag">{p['size']:,} B</span><span class="tag">CRC {p['file_crc32']}</span><span class="tag">ZVLOOK01 v1</span></div>
 <ol class="looks">{chips}</ol>
-<div class="dl"><a class="btn primary" href="{CDN_BASE}{html.escape(p['file'])}" rel="noopener">⬇ 下载 {html.escape(p['file'])}（{p['count']} 条）</a><a class="btn alt" href="{CDN_MIRROR}{html.escape(p['file'])}" rel="noopener" title="jsDelivr 国内镜像（cdn.jsdmirror.com）">国内<br>镜像</a></div>
+<div class="dl"><a class="btn primary" href="{CDN_BASE}{quote(p['file'])}" rel="noopener">⬇ 下载 {html.escape(p['file'])}（{p['count']} 条）</a><a class="btn alt" href="{CDN_MIRROR}{quote(p['file'])}" rel="noopener" title="jsDelivr 国内镜像（cdn.jsdmirror.com）">国内<br>镜像</a></div>
 <p class="sha" title="SHA-256">sha256: {p['sha256']}</p>
 </article>''')
     page = f'''<!doctype html>
@@ -159,8 +186,8 @@ def render_html(packs: list[dict]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1216">
-<meta name="description" content="A7C 滤镜包整包下载：VSCO 1–5，ZVLOOK01 .bin，复制到 SD 卡 ZVC 即可被 LookPicker 读取。">
-<title>VSCO 1–5 · SD 卡直读整包下载</title>
+<meta name="description" content="A7C 滤镜包整包下载：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿），ZVLOOK01 .bin，复制到 SD 卡 ZVC 即可被 LookPicker 读取。">
+<title>A7C 滤镜包 · SD 卡直读整包下载</title>
 <link rel="icon" href="{FAVICON}">
 <style>
 :root{{--bg:#0f1216;--panel:#171c23;--line:#2a323d;--txt:#e6edf3;--dim:#8b98a8;--acc:#4cc2ff;--acc2:#7cf29a}}
@@ -186,6 +213,8 @@ header p{{margin:0;color:var(--dim)}}
 .count{{text-align:center;color:var(--dim);font-size:11px;line-height:1.2}}
 .count b{{display:block;color:var(--pc);font-size:22px}}
 .desc{{margin:0;color:#b7c3cf;font-size:13px;min-height:38px}}
+.author{{font-size:12.5px;color:var(--dim)}}
+.author b{{color:var(--pc);font-weight:700}}
 .tags{{display:flex;gap:6px;flex-wrap:wrap}}
 .tag{{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}}
 .tag.on{{border-color:#2e6b4a;color:var(--acc2)}}
@@ -209,9 +238,9 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 <body>
 <div class="wrap">
 <header>
-<h1>VSCO 1–5 · 整包下载</h1>
-<p>共 <b>{len(packs)} 个完整滤镜包</b>，每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
-<div class="steps"><b>用法：</b>点下方「下载整包」（走 jsDelivr CDN 加速直链，国内打不开就用右侧「国内镜像」）→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。5 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
+<h1>A7C 滤镜包 · 整包下载</h1>
+<p>共 <b>{len(packs)} 个完整滤镜包</b>：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿）。每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
+<div class="steps"><b>用法：</b>点下方「下载整包」（走 jsDelivr CDN 加速直链，国内打不开就用右侧「国内镜像」）→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。全部 {len(packs)} 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
 </header>
 <div class="summary">
 <span class="pill"><b>{len(packs)}</b> 个整包</span>
@@ -222,7 +251,7 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 </div>
 <div class="grid">{''.join(cards)}
 </div>
-<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；下载通过 jsDelivr CDN 加速直链（cdn.jsdelivr.net / 国内镜像 cdn.jsdmirror.com）指向仓库 <code>packs/</code> 原包。滤镜版权归原作者所有，仅供个人使用。</footer>
+<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；下载通过 jsDelivr CDN 加速直链（cdn.jsdelivr.net / 国内镜像 cdn.jsdmirror.com）指向仓库 <code>packs/</code> 原包。滤镜版权归原作者所有（VSCO 1–5：Evan；日夜胶卷 / GLOAM / 星星净色集：小红书：郑星星儿），仅供个人使用。</footer>
 </div>
 <script>
 (() => {{
@@ -289,31 +318,34 @@ self.addEventListener('fetch', e => {{
 def render_README(packs: list[dict]) -> str:
     rows = []
     for i, p in enumerate(packs, 1):
-        rows.append(f"| {i} | **{p['stem']}** | {p['title']} | {p['count']} 条 | {p['size']:,} B | [CDN 下载]({CDN_BASE}{p['file']}) · [国内镜像]({CDN_MIRROR}{p['file']}) |")
+        q = quote(p['file'])
+        rows.append(f"| {i} | **{p['stem']}** | {p['title']} | {p['author']} | {p['count']} 条 | {p['size']:,} B | [CDN 下载]({CDN_BASE}{q}) · [国内镜像]({CDN_MIRROR}{q}) |")
     details = []
     for p in packs:
         names = "、".join(lk["name"] for lk in p["looks"])
-        details.append(f"### {p['stem']} · {p['title']}（{p['count']} 条 · {p['size']:,} B）\n\n"
+        q = quote(p['file'])
+        details.append(f"### {p['stem']} · {p['title']}（{p['count']} 条 · {p['size']:,} B · 作者：{p['author']}）\n\n"
                        f"{p['desc']}\n\n"
-                       f"- 下载（CDN 加速）：{CDN_BASE}{p['file']}（国内镜像：{CDN_MIRROR}{p['file']}）\n"
-                       f"- 仓库源文件：[packs/{p['file']}](packs/{p['file']})\n"
+                       f"- 作者：{p['author']}\n"
+                       f"- 下载（CDN 加速）：{CDN_BASE}{q}（国内镜像：{CDN_MIRROR}{q}）\n"
+                       f"- 仓库源文件：[packs/{p['file']}](packs/{q})\n"
                        f"- SHA-256：`{p['sha256']}`\n"
                        f"- 整包 CRC32：`{p['file_crc32']}`\n"
                        f"- 包内滤镜：{names}\n")
-    return f"""# VSCO 1–5 · 整包下载（SD 卡直读 `.bin`）
+    return f"""# A7C 滤镜包 · 整包下载（SD 卡直读 `.bin`）
 
-{len(packs)} 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）。**整包下载、整包导入**，不再拆单条。
+{len(packs)} 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）：VSCO 1–5（作者 **Evan**）、日夜胶卷 / GLOAM / 星星净色集（作者 **小红书：郑星星儿**）。**整包下载、整包导入**，不再拆单条。
 
-下载菜单：<https://chanhf.github.io/zvlook-curves/>
+下载菜单：<https://chanhf.github.io/zvlook-curves/>　CDN 总目录：<https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/>
 
-| # | 包 | 说明 | 滤镜数 | 大小 | 整包下载 |
-|---|----|------|--------|------|----------|
+| # | 包 | 说明 | 作者 | 滤镜数 | 大小 | 整包下载 |
+|---|----|------|------|--------|------|----------|
 {chr(10).join(rows)}
 
 ## 拷到 SD 卡直接用
 
 1. 相机上取卡插电脑，在 SD 卡根目录建 **`ZVC`** 文件夹（已有就跳过）。
-2. 把要用的整包 `.bin` 复制进 **`ZVC\\`**（5 个全拷也可以，模组最多列出 12 个 `.bin`）。
+2. 把要用的整包 `.bin` 复制进 **`ZVC\\`**（{len(packs)} 个全拷也可以，模组最多列出 12 个 `.bin`）。
 3. 插回相机 → `MENU` → `Mods` → **Look Picker** → **导入** 页 → 选中包按 `OK` 热导入。
 4. 回到 `滤镜` 页即可在该包内切换全部滤镜（包内顺序即网页列表顺序）。
 
