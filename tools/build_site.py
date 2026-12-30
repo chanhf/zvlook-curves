@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
 import struct
 import sys
@@ -370,6 +371,36 @@ def render_README(packs: list[dict]) -> str:
 """
 
 
+def render_index_json(packs: list[dict]) -> str:
+    """App「在线滤镜库」直接读取的 manifest（packs/index.json）。
+    包含作者/标题/说明/大小/SHA-256 与主/镜像下载地址，避免 App 在 GitHub API 或 raw README 不可达时丢失作者。"""
+    items = []
+    for p in packs:
+        q = quote(p["file"])
+        if p["stem"].upper().startswith("VSCO"):
+            tags = ["VSCO", "整包"]
+        else:
+            tags = ([p["author"], "整包"] if p["author"] else ["整包"])
+        items.append({
+            "name": p["stem"],
+            "title": p["title"],
+            "description": p["desc"],
+            "author": p["author"],
+            "file": q,
+            "urls": [CDN_BASE + q, CDN_MIRROR + q],
+            "size": p["size"],
+            "sha256": p["sha256"],
+            "tags": tags,
+        })
+    obj = {
+        "name": "A7C 滤镜整包库",
+        "description": f"{len(packs)} 个 ZVLOOK01 整包：VSCO 1–5（Evan）、日夜胶卷 / GLOAM / 星星净色集（小红书：郑星星儿）、午饭饭预设 1–2（午饭饭）",
+        "updated": "2026-12-30",
+        "packs": items,
+    }
+    return json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
+
+
 def main() -> int:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     packs = collect(root)
@@ -379,7 +410,8 @@ def main() -> int:
     (root / "index.html").write_text(page, encoding="utf-8")
     (root / "sw.js").write_text(render_sw(ver), encoding="utf-8")
     (root / "README.md").write_text(render_README(packs), encoding="utf-8")
-    print(f"wrote {root/'index.html'} ({len(page.encode('utf-8'))} B) / sw.js ({ver}) / README.md · packs={len(packs)} · looks={sum(p['count'] for p in packs)}")
+    (root / "packs" / "index.json").write_text(render_index_json(packs), encoding="utf-8")
+    print(f"wrote {root/'index.html'} ({len(page.encode('utf-8'))} B) / sw.js ({ver}) / README.md / packs/index.json · packs={len(packs)} · looks={sum(p['count'] for p in packs)}")
     for p in packs:
         print(f"  {p['file']} count={p['count']} size={p['size']} sha256={p['sha256'][:16]}…")
     return 0

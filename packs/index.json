@@ -1,0 +1,177 @@
+{
+  "name": "A7C 滤镜整包库",
+  "description": "10 个 ZVLOOK01 整包：VSCO 1–5（Evan）、日夜胶卷 / GLOAM / 星星净色集（小红书：郑星星儿）、午饭饭预设 1–2（午饭饭）",
+  "updated": "2026-12-30",
+  "packs": [
+    {
+      "name": "VSCO1",
+      "title": "VSCO 1 · 经典负片与黑白",
+      "description": "Kodak Gold / Portra、Fuji Superia、Ilford HP5、TRI-X 等 18 条经典负片与黑白。",
+      "author": "Evan",
+      "file": "VSCO1.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/VSCO1.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/VSCO1.bin"
+      ],
+      "size": 38832,
+      "sha256": "6ba7ffb014853cf8744b27a56ee000b1bca9baa4d328acd6431154b068c5e254",
+      "tags": [
+        "VSCO",
+        "整包"
+      ]
+    },
+    {
+      "name": "VSCO2",
+      "title": "VSCO 2 · 人像负片 / 宝丽来 / 反转片",
+      "description": "Portra 400 系列、Polaroid 690/669、Fuji Astia / Provia / Velvia 等人像与反转片 18 条。",
+      "author": "Evan",
+      "file": "VSCO2.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/VSCO2.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/VSCO2.bin"
+      ],
+      "size": 38832,
+      "sha256": "271e48c21c62745cf46c44ab4b3cdb0c97431d8f94c6dd2558ffb58d19d9099a",
+      "tags": [
+        "VSCO",
+        "整包"
+      ]
+    },
+    {
+      "name": "VSCO3",
+      "title": "VSCO 3 · 反转片精选",
+      "description": "Kodak E200 / E100G / E100VS、Fuji Velvia / Provia / Astia 等 10 条反转片。",
+      "author": "Evan",
+      "file": "VSCO3.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/VSCO3.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/VSCO3.bin"
+      ],
+      "size": 21584,
+      "sha256": "9d1a18490c8a0f040f337e3062bf3435b2f66f0be2cff6c6d8b232b3cc8f9382",
+      "tags": [
+        "VSCO",
+        "整包"
+      ]
+    },
+    {
+      "name": "VSCO4",
+      "title": "VSCO 4 · 消费负片与宝丽来",
+      "description": "Agfa Vista、Kodak Ektar / Gold / UltraMax、Polaroid、灯光片等 18 条。",
+      "author": "Evan",
+      "file": "VSCO4.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/VSCO4.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/VSCO4.bin"
+      ],
+      "size": 38832,
+      "sha256": "1f9b0bd17e8c0c43c6b5e5d970ef55692d2db42355119b6bff1079ce06dd0213",
+      "tags": [
+        "VSCO",
+        "整包"
+      ]
+    },
+    {
+      "name": "VSCO5",
+      "title": "VSCO 5 · 经典负片与灯光片",
+      "description": "Agfa Ultra / Optima、Portra 100T、Ektachrome 64T、Sensia 等 18 条。",
+      "author": "Evan",
+      "file": "VSCO5.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/VSCO5.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/VSCO5.bin"
+      ],
+      "size": 38832,
+      "sha256": "36da944e1bec400a9a3f4472aeedb5ccd27e5b31542c93bf9155150153dd9c70",
+      "tags": [
+        "VSCO",
+        "整包"
+      ]
+    },
+    {
+      "name": "日夜胶卷",
+      "title": "日夜胶卷 · 13 款电影与胶卷模拟",
+      "description": "5207 Daylight / 5219 Tungsten、Portra 400、Gold 200、Ektar 100、Provia 100F 等 13 款日夜胶卷风格。",
+      "author": "小红书：郑星星儿",
+      "file": "%E6%97%A5%E5%A4%9C%E8%83%B6%E5%8D%B7.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E6%97%A5%E5%A4%9C%E8%83%B6%E5%8D%B7.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E6%97%A5%E5%A4%9C%E8%83%B6%E5%8D%B7.bin"
+      ],
+      "size": 28052,
+      "sha256": "c60977f63220606882e61c5ddcfb3fe37639732dd819956055334224355de322",
+      "tags": [
+        "小红书：郑星星儿",
+        "整包"
+      ]
+    },
+    {
+      "name": "GLOAM",
+      "title": "GLOAM · 16 款胶片与理光风格",
+      "description": "T3 5205E / 5207 / 5219、GRD 理光正片 / 负片 / 经典 / 黑白、FX、U2 等 16 款。",
+      "author": "小红书：郑星星儿",
+      "file": "GLOAM.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/GLOAM.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/GLOAM.bin"
+      ],
+      "size": 34520,
+      "sha256": "e20230adba7c4c9797f7bc99bdff5c4ff710764c60a1504fa6b0e0e515f594c7",
+      "tags": [
+        "小红书：郑星星儿",
+        "整包"
+      ]
+    },
+    {
+      "name": "星星净色集-6款",
+      "title": "星星净色集 · 6 款清透色调",
+      "description": "白瓷 / 晴昼 / 初芽 / 海盐 / 麦光 / 疏云，6 款清透自然的低饱和色彩。",
+      "author": "小红书：郑星星儿",
+      "file": "%E6%98%9F%E6%98%9F%E5%87%80%E8%89%B2%E9%9B%86-6%E6%AC%BE.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E6%98%9F%E6%98%9F%E5%87%80%E8%89%B2%E9%9B%86-6%E6%AC%BE.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E6%98%9F%E6%98%9F%E5%87%80%E8%89%B2%E9%9B%86-6%E6%AC%BE.bin"
+      ],
+      "size": 12960,
+      "sha256": "290f944dead5314c5fd489de5f226b29831b91e13ba83832562e9e098d6e66cf",
+      "tags": [
+        "小红书：郑星星儿",
+        "整包"
+      ]
+    },
+    {
+      "name": "午饭饭预设1",
+      "title": "午饭饭预设 1 · 夜景 / 人像 18 款",
+      "description": "祖木子弘前车站、抚子天台夜景橙蓝、绮太郎新宿夜景、飞飞陆家嘴落日、思宁逆光焦糖色等 18 款。",
+      "author": "午饭饭",
+      "file": "%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin"
+      ],
+      "size": 38832,
+      "sha256": "431446734d7800cbcf9d070c2ed24ff96818421faf6b9bc5f3586cc81719a5ac",
+      "tags": [
+        "午饭饭",
+        "整包"
+      ]
+    },
+    {
+      "name": "午饭饭预设2",
+      "title": "午饭饭预设 2 · 日景 / 逆光 18 款",
+      "description": "飞飞稻田下午、蘑菇兮稻田草莓、罪音子夕阳、二胡丸子东海逆光、沫茉小白云、哑宝银杏侧光等 18 款。",
+      "author": "午饭饭",
+      "file": "%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin",
+      "urls": [
+        "https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin",
+        "https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin"
+      ],
+      "size": 38832,
+      "sha256": "a970aea612d99202c699397ba1a4ba410fb6dc2f671c76fd1a968a6b303e5acc",
+      "tags": [
+        "午饭饭",
+        "整包"
+      ]
+    }
+  ]
+}
