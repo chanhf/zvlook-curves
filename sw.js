@@ -1,5 +1,5 @@
 /* 自动生成：页面缓存秒开 + 整包缓存优先。版本号随页面/包内容变化自动更新。 */
-const CACHE = 'zvlook-36745f0dc9';
+const CACHE = 'zvlook-0ded55d7a6';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', e => {

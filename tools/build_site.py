@@ -73,6 +73,18 @@ PACK_META = {
         "color": "#7dd3fc",
         "author": "小红书：郑星星儿",
     },
+    "午饭饭预设1": {
+        "title": "午饭饭预设 1 · 夜景 / 人像 18 款",
+        "desc": "祖木子弘前车站、抚子天台夜景橙蓝、绮太郎新宿夜景、飞飞陆家嘴落日、思宁逆光焦糖色等 18 款。",
+        "color": "#f472b6",
+        "author": "午饭饭",
+    },
+    "午饭饭预设2": {
+        "title": "午饭饭预设 2 · 日景 / 逆光 18 款",
+        "desc": "飞飞稻田下午、蘑菇兮稻田草莓、罪音子夕阳、二胡丸子东海逆光、沫茉小白云、哑宝银杏侧光等 18 款。",
+        "color": "#2dd4bf",
+        "author": "午饭饭",
+    },
 }
 
 DEFAULT_COLOR = "#4cc2ff"
@@ -186,7 +198,7 @@ def render_html(packs: list[dict]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1216">
-<meta name="description" content="A7C 滤镜包整包下载：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿），ZVLOOK01 .bin，复制到 SD 卡 ZVC 即可被 LookPicker 读取。">
+<meta name="description" content="A7C 滤镜包整包下载：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿）、午饭饭预设 1–2（作者 午饭饭），ZVLOOK01 .bin，复制到 SD 卡 ZVC 即可被 LookPicker 读取。">
 <title>A7C 滤镜包 · SD 卡直读整包下载</title>
 <link rel="icon" href="{FAVICON}">
 <style>
@@ -239,7 +251,7 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 <div class="wrap">
 <header>
 <h1>A7C 滤镜包 · 整包下载</h1>
-<p>共 <b>{len(packs)} 个完整滤镜包</b>：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿）。每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
+<p>共 <b>{len(packs)} 个完整滤镜包</b>：VSCO 1–5（作者 Evan）、日夜胶卷 / GLOAM / 星星净色集（作者 小红书：郑星星儿）、午饭饭预设 1–2（作者 午饭饭）。每个 <code>.bin</code> 都是机内 LookPicker 模组可直接读取的 <code>ZVLOOK01</code> 整包——<b>一次下载、一次导入，包内全部滤镜都在</b>（不再拆成单条包）。</p>
 <div class="steps"><b>用法：</b>点下方「下载整包」（走 jsDelivr CDN 加速直链，国内打不开就用右侧「国内镜像」）→ 把 <code>.bin</code> 复制到 SD 卡根目录 <code>ZVC\\</code>（没有就新建）→ 插回相机 → <code>MENU → Mods → Look Picker → 导入</code> → 选中包按 OK → 回 <code>滤镜</code> 页切换。全部 {len(packs)} 个包可全拷（模组最多扫描 12 个 <code>.bin</code>），也可只拷想要的包；同一个包里的滤镜共享一次导入。</div>
 </header>
 <div class="summary">
@@ -251,7 +263,7 @@ footer code{{color:#b7c3cf;word-break:break-all}}
 </div>
 <div class="grid">{''.join(cards)}
 </div>
-<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；下载通过 jsDelivr CDN 加速直链（cdn.jsdelivr.net / 国内镜像 cdn.jsdmirror.com）指向仓库 <code>packs/</code> 原包。滤镜版权归原作者所有（VSCO 1–5：Evan；日夜胶卷 / GLOAM / 星星净色集：小红书：郑星星儿），仅供个人使用。</footer>
+<footer>包格式：<code>ZVLOOK01 v1</code> · 20 B 文件头 + count×2,156 B 记录 + 4 B CRC32 · 整包 CRC 与逐条 CRC 均已校验。文件放 <code>ZVC\\</code> 即可，无需改相机系统；下载通过 jsDelivr CDN 加速直链（cdn.jsdelivr.net / 国内镜像 cdn.jsdmirror.com）指向仓库 <code>packs/</code> 原包。滤镜版权归原作者所有（VSCO 1–5：Evan；日夜胶卷 / GLOAM / 星星净色集：小红书：郑星星儿；午饭饭预设 1–2：午饭饭），仅供个人使用。</footer>
 </div>
 <script>
 (() => {{
@@ -334,7 +346,7 @@ def render_README(packs: list[dict]) -> str:
                        f"- 包内滤镜：{names}\n")
     return f"""# A7C 滤镜包 · 整包下载（SD 卡直读 `.bin`）
 
-{len(packs)} 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）：VSCO 1–5（作者 **Evan**）、日夜胶卷 / GLOAM / 星星净色集（作者 **小红书：郑星星儿**）。**整包下载、整包导入**，不再拆单条。
+{len(packs)} 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）：VSCO 1–5（作者 **Evan**）、日夜胶卷 / GLOAM / 星星净色集（作者 **小红书：郑星星儿**）、午饭饭预设 1–2（作者 **午饭饭**）。**整包下载、整包导入**，不再拆单条。
 
 下载菜单：<https://chanhf.github.io/zvlook-curves/>　CDN 总目录：<https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/>
 

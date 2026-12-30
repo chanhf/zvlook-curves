@@ -1,6 +1,6 @@
 # A7C 滤镜包 · 整包下载（SD 卡直读 `.bin`）
 
-8 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）：VSCO 1–5（作者 **Evan**）、日夜胶卷 / GLOAM / 星星净色集（作者 **小红书：郑星星儿**）。**整包下载、整包导入**，不再拆单条。
+10 个可直接被 A7C LookPicker 模组读取的 `ZVLOOK01` 整包（`.bin`）：VSCO 1–5（作者 **Evan**）、日夜胶卷 / GLOAM / 星星净色集（作者 **小红书：郑星星儿**）、午饭饭预设 1–2（作者 **午饭饭**）。**整包下载、整包导入**，不再拆单条。
 
 下载菜单：<https://chanhf.github.io/zvlook-curves/>　CDN 总目录：<https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/>
 
@@ -14,11 +14,13 @@
 | 6 | **日夜胶卷** | 日夜胶卷 · 13 款电影与胶卷模拟 | 小红书：郑星星儿 | 13 条 | 28,052 B | [CDN 下载](https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E6%97%A5%E5%A4%9C%E8%83%B6%E5%8D%B7.bin) · [国内镜像](https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E6%97%A5%E5%A4%9C%E8%83%B6%E5%8D%B7.bin) |
 | 7 | **GLOAM** | GLOAM · 16 款胶片与理光风格 | 小红书：郑星星儿 | 16 条 | 34,520 B | [CDN 下载](https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/GLOAM.bin) · [国内镜像](https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/GLOAM.bin) |
 | 8 | **星星净色集-6款** | 星星净色集 · 6 款清透色调 | 小红书：郑星星儿 | 6 条 | 12,960 B | [CDN 下载](https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E6%98%9F%E6%98%9F%E5%87%80%E8%89%B2%E9%9B%86-6%E6%AC%BE.bin) · [国内镜像](https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E6%98%9F%E6%98%9F%E5%87%80%E8%89%B2%E9%9B%86-6%E6%AC%BE.bin) |
+| 9 | **午饭饭预设1** | 午饭饭预设 1 · 夜景 / 人像 18 款 | 午饭饭 | 18 条 | 38,832 B | [CDN 下载](https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin) · [国内镜像](https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin) |
+| 10 | **午饭饭预设2** | 午饭饭预设 2 · 日景 / 逆光 18 款 | 午饭饭 | 18 条 | 38,832 B | [CDN 下载](https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin) · [国内镜像](https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin) |
 
 ## 拷到 SD 卡直接用
 
 1. 相机上取卡插电脑，在 SD 卡根目录建 **`ZVC`** 文件夹（已有就跳过）。
-2. 把要用的整包 `.bin` 复制进 **`ZVC\`**（8 个全拷也可以，模组最多列出 12 个 `.bin`）。
+2. 把要用的整包 `.bin` 复制进 **`ZVC\`**（10 个全拷也可以，模组最多列出 12 个 `.bin`）。
 3. 插回相机 → `MENU` → `Mods` → **Look Picker** → **导入** 页 → 选中包按 `OK` 热导入。
 4. 回到 `滤镜` 页即可在该包内切换全部滤镜（包内顺序即网页列表顺序）。
 
@@ -111,6 +113,28 @@ T3 5205E / 5207 / 5219、GRD 理光正片 / 负片 / 经典 / 黑白、FX、U2 �
 - SHA-256：`290f944dead5314c5fd489de5f226b29831b91e13ba83832562e9e098d6e66cf`
 - 整包 CRC32：`0xf8632846`
 - 包内滤镜：白瓷、晴昼、初芽、海盐、麦光、疏云
+
+### 午饭饭预设1 · 午饭饭预设 1 · 夜景 / 人像 18 款（18 条 · 38,832 B · 作者：午饭饭）
+
+祖木子弘前车站、抚子天台夜景橙蓝、绮太郎新宿夜景、飞飞陆家嘴落日、思宁逆光焦糖色等 18 款。
+
+- 作者：午饭饭
+- 下载（CDN 加速）：https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin（国内镜像：https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin）
+- 仓库源文件：[packs/午饭饭预设1.bin](packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE1.bin)
+- SHA-256：`431446734d7800cbcf9d070c2ed24ff96818421faf6b9bc5f3586cc81719a5ac`
+- 整包 CRC32：`0x5c6715ff`
+- 包内滤镜：祖木子弘前车站、祖木子藤崎天鹅、夜景三件套、抚子天台夜景橙蓝、抚子天台阴天黄蓝、玛萨咪天桥蓝调鱼眼、绮太郎新宿山田凉夜景、绮太郎圣诞小鹿内景、思宁逆光焦糖色、思宁圣诞夜景、祖木子通天阁雨夜、飞飞陆家嘴落日暗、飞飞陆家嘴轮渡夜景、飞飞陆家嘴阴天CC、抚子死库水R5仿胶片、太郎活动中心、太郎制服青绿、飞飞稻田日落逆光
+
+### 午饭饭预设2 · 午饭饭预设 2 · 日景 / 逆光 18 款（18 条 · 38,832 B · 作者：午饭饭）
+
+飞飞稻田下午、蘑菇兮稻田草莓、罪音子夕阳、二胡丸子东海逆光、沫茉小白云、哑宝银杏侧光等 18 款。
+
+- 作者：午饭饭
+- 下载（CDN 加速）：https://cdn.jsdelivr.net/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin（国内镜像：https://cdn.jsdmirror.com/gh/chanhf/zvlook-curves@main/packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin）
+- 仓库源文件：[packs/午饭饭预设2.bin](packs/%E5%8D%88%E9%A5%AD%E9%A5%AD%E9%A2%84%E8%AE%BE2.bin)
+- SHA-256：`a970aea612d99202c699397ba1a4ba410fb6dc2f671c76fd1a968a6b303e5acc`
+- 整包 CRC32：`0x5c6715ff`
+- 包内滤镜：飞飞稻田下午、蘑菇兮稻田草莓、罪音子泰来里、絮子码头、罪音子夕阳、二胡丸子东海逆光、二胡丸子东海、罪音子夕阳逆光、蘑菇兮打灰机、沫茉死库水、沫茉小白云、小羽迪士尼、月饼迪士尼、477秋千、477泳池逆光、哑宝桥上逆光、哑宝银杏侧光、河豚子糖果屋
 
 所有包均为 `ZVLOOK01 v1`：20 B 文件头（magic / version=1 / count / entry_size=2156）+ count×2,156 B 记录 + 4 B 整包 CRC32；整包 CRC 与逐条 CRC 校验通过。网页、sw.js 与 README 由 [tools/build_site.py](tools/build_site.py) 扫描 `packs/` 自动生成。
 
